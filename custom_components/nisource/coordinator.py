@@ -12,13 +12,22 @@ from homeassistant.components.recorder.statistics import (
     async_add_external_statistics,
     statistics_during_period,
 )
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+import requests
+
+try:
+    # HA 2026.12+: logs an outage once at info level instead of as an error
+    from homeassistant.helpers.update_coordinator import UpdateFailedUnreachable
+except ImportError:
+    UpdateFailedUnreachable = UpdateFailed
 
 from .api import NiSourceAPI
 from .const import (
     CONSUMPTION_METADATA,
     COST_METADATA,
+    DOMAIN,
     STATISTIC_CONSUMPTION,
     STATISTIC_COST,
     UPDATE_INTERVAL,
@@ -33,11 +42,14 @@ HISTORY_START = datetime(2000, 1, 1, tzinfo=timezone.utc)
 class NiSourceCoordinator(DataUpdateCoordinator):
     """NiSource data update coordinator."""
 
-    def __init__(self, hass: HomeAssistant, api: NiSourceAPI) -> None:
+    def __init__(
+        self, hass: HomeAssistant, entry: ConfigEntry, api: NiSourceAPI
+    ) -> None:
         """Initialize the coordinator."""
         super().__init__(
             hass,
             _LOGGER,
+            config_entry=entry,
             name="NiSource",
             update_interval=timedelta(seconds=UPDATE_INTERVAL),
         )
@@ -69,6 +81,12 @@ class NiSourceCoordinator(DataUpdateCoordinator):
             await self._insert_statistics(data)
 
             return data
+        except (requests.ConnectionError, requests.Timeout) as err:
+            raise UpdateFailedUnreachable(
+                translation_domain=DOMAIN,
+                translation_key="update_unreachable",
+                translation_placeholders={"error": str(err)},
+            ) from err
         except Exception as err:
             raise UpdateFailed(f"Error communicating with API: {err}") from err
 

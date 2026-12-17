@@ -13,6 +13,7 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import StateType
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -263,13 +264,13 @@ class NiSourceSensor(CoordinatorEntity, SensorEntity):
         provider_name = entry.data.get("provider_name", "NiSource Gas")
 
         # Group sensors under a service device
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, entry.entry_id)},
-            "name": provider_name,
-            "manufacturer": "NiSource",
-            "model": "Gas Service",
-            "entry_type": "service",  # This is a service, not a physical device
-        }
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, entry.entry_id)},
+            name=provider_name,
+            manufacturer="NiSource",
+            model="Gas Service",
+            entry_type=DeviceEntryType.SERVICE,  # A service, not a physical device
+        )
 
     @property
     def native_value(self) -> StateType:

@@ -1,8 +1,10 @@
 {
   "domain": "nisource",
   "name": "NiSource Gas",
+  "categories": ["energy.meters_monitoring"],
   "codeowners": ["@patrickjcash"],
   "config_flow": true,
+  "connectivity": ["cloud"],
   "dependencies": ["recorder"],
   "documentation": "https://github.com/patrickjcash/nisource-home-assistant",
   "integration_type": "hub",

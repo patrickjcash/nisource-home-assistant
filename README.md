@@ -31,6 +31,7 @@ Nearly 4 million customers across six states can use this integration!
 - **Automatic updates** - Data refreshes every 24 hours
 - **Multi-provider support** - Works with all 6 NiSource utility companies
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Prerequisites
@@ -68,6 +69,8 @@ Nearly 4 million customers across six states can use this integration!
 
 1. Copy the `custom_components/nisource` directory to your Home Assistant `custom_components` directory
 2. Restart Home Assistant
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
@@ -131,6 +134,7 @@ The integration creates the following sensors:
   - Approximately 1 CCF ≈ 1 therm for natural gas
 - **Cost**: USD (US Dollars)
 
+<!-- ha-marketplace:exclude-start -->
 ## Development
 
 ### Testing
@@ -180,6 +184,8 @@ For developers interested in contributing or understanding the integration archi
 - Statistics insertion patterns
 - Testing guidelines
 - Common issues and solutions
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Credits
 

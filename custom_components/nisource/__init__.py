@@ -22,7 +22,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     state_code = entry.data["state_code"]
 
     api = NiSourceAPI(base_url, username, password, state_code)
-    coordinator = NiSourceCoordinator(hass, api)
+    coordinator = NiSourceCoordinator(hass, entry, api)
 
     # Fetch initial data
     await coordinator.async_config_entry_first_refresh()

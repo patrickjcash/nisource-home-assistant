@@ -24,5 +24,10 @@
     "abort": {
       "already_configured": "This account is already configured"
     }
+  },
+  "exceptions": {
+    "update_unreachable": {
+      "message": "Unable to reach the NiSource portal: {error}"
+    }
   }
 }

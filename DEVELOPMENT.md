@@ -177,9 +177,24 @@ custom_components/nisource/
 ├── manifest.json        # Integration metadata
 ├── sensor.py            # Sensor entities
 ├── strings.json         # UI strings
+├── brand/               # Brand images served by HA (2026.3+)
+│   ├── icon.png, icon@2x.png, logo.png, logo@2x.png
+│   └── dark_icon.png, dark_icon@2x.png, dark_logo.png, dark_logo@2x.png
 └── translations/
     └── en.json          # English translations
 ```
+
+### Brand images
+
+Since Home Assistant 2026.3, custom integrations ship their own brand images in
+`custom_components/<domain>/brand/`, and these take priority over the brands CDN.
+Images must be PNG: icons 256×256 (512×512 for `@2x`), logos landscape with a
+shortest side of 256 px (512 px for `@2x`), transparent background. The `dark_`
+variants are used with the dark theme; they recolor the NiSource blue (`#0067a6`)
+to `#4da6e8` for contrast on dark backgrounds (about 6.4:1 on `#1c1c1c`).
+
+The vector sources (`icon.svg`, `logo.svg`) are kept in the repository-root
+`brand/` folder. Home Assistant does not read that folder.
 
 ## Key Implementation Details
 
